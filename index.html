@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>شرح منهج Computer Science في 7 أيام</title>
+    <meta
+      name="claude:search"
+      content="موقع مذاكرة بالعربي لمنهج Computer Science: ست مواد (Advanced OS, Computer Graphics, Microprocessing, QA & Six Sigma, Software Engineering 2, Theory of Programming Languages). صفحة رئيسية بكتب ملونة وصفحة شرح لكل مادة، وفي آخر كل مادة شرح AI."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="home">
+      <div class="hero" id="hero">
+        <div class="in">
+          <h1>شرح منهج Computer Science <b>في 7 أيام</b></h1>
+          <p>الملزمة كلها بقت ست كتب، لكل كتاب شرح وملخص وامتحان.</p>
+          <button
+            class="cta"
+            onclick="
+              document
+                .getElementById('books')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            افتح المواد
+          </button>
+        </div>
+      </div>
+      <div id="books">
+        <h2>تبدأ بإيه النهارده؟</h2>
+        <div class="shelf" id="shelf"></div>
+      </div>
+    </section>
+
+    <section id="subject">
+      <div class="pg">
+        <button class="back" onclick="location.hash = ''">كل المواد ←</button>
+        <div class="card2">
+          <div class="hd">
+            <div>
+              <h1 id="sT"></h1>
+              <p class="sub" id="sS"></p>
+            </div>
+            <span id="sI"></span>
+          </div>
+          <div class="g2">
+            <div class="thumb" id="sTh"></div>
+            <div class="side">
+              <button
+                class="sc"
+                id="bFull"
+                onclick="
+                  mode = 'full';
+                  list();
+                "
+              ></button
+              ><button
+                class="sc"
+                id="bSum"
+                onclick="
+                  mode = 'sum';
+                  list();
+                "
+              ></button>
+            </div>
+          </div>
+          <div class="rd" id="sRd"></div>
+          <div id="sCh"></div>
+          <div class="ex" id="sEx"></div>
+        </div>
+        <div class="ai" id="sAI"></div>
+      </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
