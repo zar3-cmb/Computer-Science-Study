@@ -34,7 +34,7 @@ window.SUBJECTS = [
   },
   {
     "id": "quality-assurance",
-    "title": "Quality Assurance & Six Sigma",
+    "title": "Quality Assurance",
     "color": "#e8960c",
     "icon": "qa",
     "subtitle": "ضمان الجودة، أنواع الاختبار، DMAIC والـ Six Sigma",
