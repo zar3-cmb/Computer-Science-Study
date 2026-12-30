@@ -36,6 +36,7 @@
         <h2>تبدأ بإيه النهارده؟</h2>
         <div class="shelf" id="shelf"></div>
       </div>
+      <section id="planner" aria-label="جدول المذاكرة"></section>
       <section class="dashboard" id="dashboard" aria-label="لوحة المتابعة"></section>
     </section>
 
@@ -129,5 +130,6 @@
       if ('serviceWorker' in navigator && location.protocol.startsWith('http'))
         navigator.serviceWorker.register('sw.js');
     </script>
+    <script src="js/plan.js"></script>
   </body>
 </html>

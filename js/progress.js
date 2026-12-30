@@ -26,37 +26,40 @@ function chapterAt(id, page) {
     previous: starts.filter((n) => n < row[1]).at(-1),
   };
 }
-function doneCount(id) {
-  return new Set(progressData().done[id] || []).size;
-}
-function chapterProgress(id) {
+function chapterList(id) {
   const total = BOOKDATA.B[id].length;
   const starts = [
     ...new Set(BOOKDATA.I[id].map((x) => x[1]).filter((n) => Number.isInteger(n) && n < total)),
   ].sort((a, b) => a - b);
   if (starts[0] !== 0) starts.unshift(0);
-  const read = new Set(progressData().done[id] || []);
-  const done = starts.filter((start, i) => {
-    for (let page = start; page < (starts[i + 1] ?? total); page++) if (!read.has(page)) return false;
-    return true;
-  }).length;
-  return { done, total: starts.length, pct: Math.round((done / starts.length) * 100) };
+  return starts.map((start, i) => ({ start, end: starts[i + 1] ?? total }));
 }
+function chapterDone(id, { start, end }) {
+  const read = new Set(progressData().done[id] || []);
+  for (let page = start; page < end; page++) if (!read.has(page)) return false;
+  return true;
+}
+function chapterProgress(id) {
+  const chapters = chapterList(id);
+  const done = chapters.filter((c) => chapterDone(id, c)).length;
+  return { done, total: chapters.length, pct: Math.round((done / chapters.length) * 100) };
+}
+// بيعلّم صفحات الشابتر كلها خلصت، أو بيشيل العلامة
+function setPagesDone(id, pages, done) {
+  const data = progressData();
+  const read = new Set(data.done[id] || []);
+  pages.forEach((page) => (done ? read.add(page) : read.delete(page)));
+  data.done[id] = [...read];
+  saveLearning(data);
+}
+const chapterPages = ({ start, end }) => Array.from({ length: end - start }, (_, i) => start + i);
 function markReading() {
   if (!state.subject) return;
-  const id = state.subject.id,
-    data = progressData(),
-    pages = new Set(data.done[id] || []);
-  const start = studyLanguage() === 'ar' ? chapterAt(id, state.page).start : state.page;
-  const next =
-    BOOKDATA.I[id]
-      .map((x) => x[1])
-      .filter((n) => n > start)
-      .sort((a, b) => a - b)[0] ?? BOOKDATA.B[id].length;
-  if (studyLanguage() === 'ar') for (let n = start; n < next; n++) pages.add(n);
-  else if (state.page < BOOKDATA.B[id].length) pages.add(state.page);
-  data.done[id] = [...pages];
-  saveLearning(data);
+  const id = state.subject.id;
+  const chapter = chapterList(id)
+    .filter((c) => c.start <= state.page)
+    .at(-1);
+  setPagesDone(id, studyLanguage() === 'ar' ? chapterPages(chapter) : [state.page], true);
   $('mark-read').textContent = '✓ تم تسجيل الإنجاز';
   if (typeof refreshDashboard === 'function') refreshDashboard();
 }

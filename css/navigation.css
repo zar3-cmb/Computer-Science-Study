@@ -21,8 +21,7 @@
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 3px 14px #0002;
 }
-.language-bar select,
-.language-bar .bar-search {
+.language-bar select {
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -35,19 +34,13 @@
   color: #29211c;
   background: #fffaf2;
 }
-.language-bar .bar-search {
-  position: static;
-  inset: auto;
-  width: auto;
-  height: auto;
-  white-space: nowrap;
-}
 .home-snap {
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
 }
 .home-snap #hero,
 .home-snap #books,
+.home-snap #planner,
 .home-snap #dashboard {
   min-height: 100vh;
   min-height: 100dvh;
@@ -59,6 +52,7 @@
   height: 100dvh;
 }
 .home-snap #books,
+.home-snap #planner,
 .home-snap #dashboard {
   scroll-margin-top: 0;
 }
@@ -74,7 +68,6 @@
   .language-bar label {
     display: none;
   }
-  .language-bar .bar-search,
   .language-bar select {
     padding: 0.4rem 0.5rem;
   }

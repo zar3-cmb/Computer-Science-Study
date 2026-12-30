@@ -324,18 +324,6 @@ button {
 .exh .sub {
   margin-bottom: 0;
 }
-.bt {
-  display: flex;
-  gap: 10px;
-}
-.rb {
-  background: var(--c);
-  color: #fff;
-  border: 0;
-  border-radius: 6px;
-  padding: 9px 18px;
-  font-weight: 700;
-}
 .ob {
   background: #fff;
   border: 1px solid #cfc6b8;
@@ -589,10 +577,6 @@ button {
   transform: rotateY(180deg);
   background: #e8dfcf;
 }
-.bko.zm {
-  transform: scale(2.4);
-  opacity: 0;
-}
 @media (prefers-reduced-motion: reduce) {
   .book {
     transition: none;
@@ -770,12 +754,6 @@ mark {
   border: 2px solid var(--c);
   font-size: 15px;
 }
-.fcn {
-  display: flex;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 10px;
-}
 .pb {
   display: block;
   height: 4px;
@@ -894,6 +872,12 @@ body.gathering .book:not(.falling) {
   opacity: 0;
 }
 /* نفصل وش الغلاف عن ضهره عشان الكتابة متبانش معكوسة */
-.bkf { transform: translateZ(1px); }
-.bkb { transform: rotateY(180deg) translateZ(1px); }
-.bkf > * { backface-visibility: hidden; }
+.bkf {
+  transform: translateZ(1px);
+}
+.bkb {
+  transform: rotateY(180deg) translateZ(1px);
+}
+.bkf > * {
+  backface-visibility: hidden;
+}

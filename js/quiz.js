@@ -105,8 +105,11 @@ function answer(index, button) {
   else if (p.review) wrong.delete(i);
   data.wrong[p.id] = [...wrong];
   saveLearning(data);
+  const review = document.querySelector('[data-action="review-wrong"]');
+  review.disabled = !wrong.size;
+  review.textContent = 'مراجعة الأخطاء (' + wrong.size + ')';
   const box = button.closest('.qb');
-  box.querySelectorAll('.op').forEach((b, k) => {
+  box.querySelectorAll('.op').forEach((b) => {
     b.disabled = true;
     if (Number(b.dataset.index) === q.answer) b.classList.add('ok');
     else if (Number(b.dataset.index) === index) b.classList.add('no');

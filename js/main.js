@@ -1,6 +1,5 @@
 /* Single owner of navigation, routing and rendering the subject header. */
 function renderShelf() {
-  const prog = store.get('prog', {});
   $('shelf').innerHTML = SUBJECTS.map((s, i) => {
     const { done, total, pct } = chapterProgress(s.id);
     const title = studyLanguage() === 'ar' ? SUBJECT_AR[s.id] : s.title;
@@ -49,7 +48,6 @@ function route() {
 }
 
 const actions = {
-  'scroll-books': () => $('books').scrollIntoView({ behavior: 'smooth' }),
   home: () => {
     location.hash = '';
   },
@@ -75,7 +73,6 @@ const actions = {
   'font-up': () => changeFont(1),
   theme: toggleTheme,
   goto: gotoPage,
-  flashcards: () => openSpaced('due'),
 };
 
 function startApp() {

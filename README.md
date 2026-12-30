@@ -1,4 +1,4 @@
-# مكتبة Computer Science · الإصدار الثامن
+# مكتبة Computer Science · الإصدار الثاني عشر
 
 الشغل من غير نت محتاج رابط https (زي GitHub Pages) أو localhost، وزيارة واحدة وأنت متصل. ومع كل رفع جديد غيّر رقم CACHE في sw.js.
 

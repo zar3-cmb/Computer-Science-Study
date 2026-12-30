@@ -1,5 +1,5 @@
 // غيّر رقم النسخة مع كل رفع جديد
-const CACHE = 'study-hub-v9';
+const CACHE = 'study-hub-v13';
 const FILES = [
   './',
   'index.html',
@@ -39,6 +39,7 @@ const FILES = [
   'js/lessons.js',
   'js/main.js',
   'js/navigation.js',
+  'js/plan.js',
   'js/paper-gather.js',
   'js/progress.js',
   'js/question-notes.js',

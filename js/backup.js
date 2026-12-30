@@ -36,6 +36,29 @@ const BACKUP_RULES = [
         (s) => isObject(s) && Number.isFinite(s.correct) && Number.isFinite(s.total) && numbers(s.missed),
       ),
   ],
+  [
+    /^plan$/,
+    (v) =>
+      isObject(v) &&
+      /^\d{4}-\d\d-\d\d$/.test(v.start) &&
+      isPage(v.days) &&
+      v.days >= 1 &&
+      v.days <= 90 &&
+      Number.isFinite(v.hours) &&
+      [v.subjects, v.focus].every((l) => Array.isArray(l) && l.every(isSubject)) &&
+      bySubject(v.exams, (d) => typeof d === 'string') &&
+      Array.isArray(v.checked) &&
+      v.checked.every((k) => typeof k === 'string') &&
+      Array.isArray(v.schedule) &&
+      v.schedule.length === v.days &&
+      v.schedule.every(
+        (day) =>
+          Array.isArray(day) &&
+          day.every(
+            (t) => isObject(t) && isSubject(t.id) && isPage(t.min) && (t.review === true || isPage(t.page)),
+          ),
+      ),
+  ],
   [/^spaced:/, (v) => isObject(v) && Object.values(v).every(numbers)],
 ];
 

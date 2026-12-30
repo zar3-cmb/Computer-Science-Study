@@ -71,7 +71,7 @@ function runSearch() {
       if (html) hits.push({ id, page, html });
     });
   }
-  const title = (id) => SUBJECTS.find((s) => s.id === id).title;
+  const title = (id) => (studyLanguage() === 'ar' ? SUBJECT_AR[id] : SUBJECTS.find((s) => s.id === id).title);
   out.innerHTML = hits.length
     ? `<p class="sub">${hits.length >= MAX ? 'أول ' + MAX : hits.length} نتيجة</p>` +
       hits
