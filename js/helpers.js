@@ -1,4 +1,3 @@
-
 // دوال مساعدة بسيطة بتستخدمها باقي الملفات
 
 // اختصار لـ document.getElementById
@@ -13,11 +12,18 @@ const state = { subject: null, page: 0, quizIndex: 0, score: 0 };
 // تخزين محلي في المتصفح (التقدم والعلامات والتظليل والإعدادات). لو التخزين مش متاح بنكمّل عادي
 const store = {
   get(key, fallback) {
-    try { const v = localStorage.getItem('cs:' + key); return v ? JSON.parse(v) : fallback; }
-    catch (e) { return fallback; }
+    try {
+      const v = localStorage.getItem('cs:' + key);
+      return v ? JSON.parse(v) : fallback;
+    } catch (e) {
+      return fallback;
+    }
   },
   set(key, value) {
-    try { localStorage.setItem('cs:' + key, JSON.stringify(value)); } catch (e) { /* مش مشكلة */ }
+    try {
+      localStorage.setItem('cs:' + key, JSON.stringify(value));
+    } catch (e) {
+      /* مش مشكلة */
+    }
   },
 };
-

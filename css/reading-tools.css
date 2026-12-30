@@ -1,27 +1,123 @@
 /* Full-screen dashboard at the end of the home page. */
-html{scroll-snap-type:y proximity}
-#dashboard{width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;padding:clamp(1rem,4vw,4rem) max(1rem,calc((100vw - 1150px)/2));box-sizing:border-box}
-.dashboard-footer{margin-top:1.5rem;text-align:center}
-.reader-extras{margin:1rem 0}
-.pom-panel{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;padding:.8rem;background:#fff6e8;color:#29211c;border-radius:10px}
-#pom-time{font-size:1.5rem;font-variant-numeric:tabular-nums;direction:ltr}
-.pom-panel button,.pom-panel select,.dashboard-footer button{font:inherit;padding:.45rem .75rem;border-radius:8px;border:1px solid #a89580}
-.focus-mode .hd,.focus-mode .g2,.focus-mode #sCh,.focus-mode #sEx,.focus-mode .ai,.focus-mode .rt,.focus-mode #rpg .study-tools{display:none}
-.focus-mode .card2{padding-top:1rem}
-.focus-mode #rpg{min-height:45vh}
-#rpg,#rpg>div,.rd,.card2{min-width:0}
-.tx.structured-text{white-space:pre;overflow-x:auto;overflow-wrap:normal;max-width:100%;direction:ltr;text-align:left;tab-size:4;font-family:Consolas,monospace}
-.scroll-hint{display:block;opacity:.7;margin-bottom:.35rem}
-#resume-home{margin:.7rem}
-@media(max-width:700px){
-  .sfab{top:auto;bottom:16px;left:16px}
-  .card2{padding-inline:12px;max-width:100%}
-  #rpg{padding:10px}
-  .tx{font-size:var(--fs,14px);line-height:1.65}
-  .rb2{flex-wrap:wrap;justify-content:center}
-  .srow{flex-wrap:wrap}
-  .srow input{min-width:0;width:100%}
-  .fcn,.study-tools{flex-wrap:wrap}
-  .dash-grid{grid-template-columns:1fr}
-  .pom-panel select{max-width:100%}
+html {
+  scroll-snap-type: y proximity;
+}
+#dashboard {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  padding: clamp(1rem, 4vw, 4rem) max(1rem, calc((100vw - 1150px) / 2));
+  box-sizing: border-box;
+}
+.dashboard-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+.reader-extras {
+  margin: 1rem 0;
+}
+.pom-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: #fff6e8;
+  color: #29211c;
+  border-radius: 10px;
+}
+#pom-time {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+.pom-panel button,
+.pom-panel select,
+.dashboard-footer button {
+  font: inherit;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #a89580;
+}
+.focus-mode .hd,
+.focus-mode .g2,
+.focus-mode #sCh,
+.focus-mode #sEx,
+.focus-mode .ai,
+.focus-mode .rt,
+.focus-mode #rpg .study-tools {
+  display: none;
+}
+.focus-mode .card2 {
+  padding-top: 1rem;
+}
+.focus-mode #rpg {
+  min-height: 45vh;
+}
+#rpg,
+#rpg > div,
+.rd,
+.card2 {
+  min-width: 0;
+}
+.tx.structured-text {
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  max-width: 100%;
+  direction: ltr;
+  text-align: left;
+  tab-size: 4;
+  font-family: Consolas, monospace;
+}
+.scroll-hint {
+  display: block;
+  opacity: 0.7;
+  margin-bottom: 0.35rem;
+}
+#resume-home {
+  margin: 0.7rem;
+}
+@media (max-width: 700px) {
+  .sfab {
+    top: auto;
+    bottom: 16px;
+    left: 16px;
+  }
+  .card2 {
+    padding-inline: 12px;
+    max-width: 100%;
+  }
+  #rpg {
+    padding: 10px;
+  }
+  .tx {
+    font-size: var(--fs, 14px);
+    line-height: 1.65;
+  }
+  .rb2 {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .srow {
+    flex-wrap: wrap;
+  }
+  .srow input {
+    min-width: 0;
+    width: 100%;
+  }
+  .fcn,
+  .study-tools {
+    flex-wrap: wrap;
+  }
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+  .pom-panel select {
+    max-width: 100%;
+  }
 }

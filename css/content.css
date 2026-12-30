@@ -1,0 +1,43 @@
+.arabic-reading h4 {
+  margin: 1rem 0 0.2rem;
+  color: #784714;
+}
+.arabic-reading p {
+  margin: 0.3rem 0 0.8rem;
+}
+.arabic-reading details {
+  border-top: 1px solid #d7c7ae;
+  padding: 0.6rem 0;
+}
+.arabic-reading summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.arabic-reading .tx {
+  direction: ltr;
+  text-align: left;
+  padding: 0.6rem;
+  overflow: auto;
+}
+.lesson-topic {
+  border-inline-start: 3px solid #d4a565;
+  padding: 0.3rem 0.8rem;
+  margin: 1rem 0;
+}
+.lesson-topic h5 {
+  font-size: 1rem;
+  margin: 0.3rem 0;
+  color: #69421b;
+}
+@media (max-width: 700px) {
+  #hero .sheet {
+    display: none !important;
+  }
+  #hero .in {
+    position: relative;
+    z-index: 2;
+  }
+  #hero {
+    background: radial-gradient(ellipse at center, #483323, #241a14 75%);
+  }
+}

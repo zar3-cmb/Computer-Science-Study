@@ -1,10 +1,12 @@
-
 // عرض نص الصفحة: تظليل المستخدم (mark) + تلوين الأكواد (أسمبلي و C)
 
 // نوع الكود في كل مادة
 const SYN_KIND = {
-  'microprocessing': 'asm', 'advanced-os': 'c', 'computer-graphics': 'c',
-  'programming-languages': 'c', 'software-engineering-2': 'c',
+  microprocessing: 'asm',
+  'advanced-os': 'c',
+  'computer-graphics': 'c',
+  'programming-languages': 'c',
+  'software-engineering-2': 'c',
 };
 // المجموعات: c تعليق، k كلمة محجوزة، r سجل، n رقم hex
 const SYN = {
@@ -38,11 +40,11 @@ function renderText(raw, marks, kind) {
     else ranges.push([r[0], r[1]]);
   }
   const part = (t) => syntax(esc(t), kind);
-  let out = '', pos = 0;
+  let out = '',
+    pos = 0;
   for (const [a, b] of ranges) {
     out += part(raw.slice(pos, a)) + '<mark>' + part(raw.slice(a, b)) + '</mark>';
     pos = b;
   }
   return out + part(raw.slice(pos));
 }
-
